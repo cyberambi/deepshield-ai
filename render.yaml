@@ -1,8 +1,9 @@
 # Render Blueprint - https://render.com/docs/blueprint-spec
 #
 # Deploy: in the Render dashboard choose "New > Blueprint" and point it at this
-# repo. This is a static site on the free plan - CDN-served and never spun
-# down, unlike a free web service.
+# repo. Static sites are CDN-served and never spin down, unlike a free web
+# service. There is deliberately no `plan` key here - static sites have no plan
+# tier, and Render rejects the Blueprint if you give them one.
 #
 # Render terminates TLS automatically, which this app requires: getUserMedia
 # only works on a secure origin, so the camera-based liveness check needs HTTPS.
@@ -10,10 +11,8 @@ services:
   - type: web
     name: deepshield-ai
     runtime: static
-    plan: free
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
-    pullRequestPreviewsEnabled: false
     routes:
       # Single-page app: hand deep links like /dashboard back to index.html so a
       # hard refresh doesn't 404.
