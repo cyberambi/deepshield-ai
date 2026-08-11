@@ -1,0 +1,7 @@
+# Force LF regardless of the cloning machine's core.autocrlf setting, so a
+# Windows checkout can't ship CRLF into a Linux build host (Render, CI).
+* text=auto eol=lf
+
+# Windows batch/cmd files should keep native CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf

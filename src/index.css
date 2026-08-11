@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+/* Design tokens. Decision colours are defined once here so the risk gauge, the
+   verdict badge and the dashboard table can never disagree about what
+   "review" looks like. */
+@theme {
+  --color-base: #08080f;
+  --color-surface: #10101c;
+  --color-surface-2: #191a2b;
+  --color-line: #26283f;
+  --color-line-bright: #363a58;
+  --color-ink: #e6e6f0;
+  --color-muted: #8d8fae;
+  --color-accent: #a78bfa;
+  --color-accent-dim: #6d28d9;
+
+  /* Verdicts */
+  --color-approve: #34d399;
+  --color-review: #fbbf24;
+  --color-reject: #fb7185;
+
+  /* Forensic heatmap ramp, low -> high anomaly */
+  --color-heat-low: #1e3a8a;
+  --color-heat-mid: #c026d3;
+  --color-heat-high: #fbbf24;
+
+  --font-mono: ui-monospace, 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 32%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-bright) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

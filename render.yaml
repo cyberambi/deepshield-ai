@@ -1,0 +1,27 @@
+# Render Blueprint - https://render.com/docs/blueprint-spec
+#
+# Deploy: in the Render dashboard choose "New > Blueprint" and point it at this
+# repo. This is a static site on the free plan - CDN-served and never spun
+# down, unlike a free web service.
+#
+# Render terminates TLS automatically, which this app requires: getUserMedia
+# only works on a secure origin, so the camera-based liveness check needs HTTPS.
+services:
+  - type: web
+    name: deepshield-ai
+    runtime: static
+    plan: free
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    routes:
+      # Single-page app: hand deep links like /dashboard back to index.html so a
+      # hard refresh doesn't 404.
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      # Vite fingerprints everything under /assets, so it is safe to cache hard.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
