@@ -7,6 +7,9 @@ matching against an ID document, forensic analysis for signs of synthetic genera
 liveness — all executed inside the browser tab. No photo, frame or descriptor is transmitted
 anywhere, because there is no server to transmit it to.
 
+**▶ [Live demo](https://deepshield-ai-yag5.onrender.com)** — no signup, no upload, nothing installed.
+
+[![Live demo](https://img.shields.io/badge/demo-deepshield--ai.onrender.com-a78bfa)](https://deepshield-ai-yag5.onrender.com)
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -92,10 +95,15 @@ npm run test    # vitest — analysis unit tests
 
 ## Deployment
 
-Deployed as a **Render static site** on the free plan — CDN-served, never spun down, HTTPS
-terminated automatically (which the camera requires). [`render.yaml`](render.yaml) is a Render
-Blueprint: point *New → Blueprint* at this repo and it configures the build, publish directory,
-SPA rewrite and asset caching.
+Live at **[deepshield-ai-yag5.onrender.com](https://deepshield-ai-yag5.onrender.com)**, deployed
+as a **Render static site** — CDN-served, never spun down, HTTPS terminated automatically. That
+last part is a requirement, not a bonus: `getUserMedia` only works on a secure origin, so the
+camera-based liveness check would not run without it.
+
+[`render.yaml`](render.yaml) is a Render Blueprint: point *New → Blueprint* at this repo and it
+configures the build, publish directory, SPA rewrite and asset caching. Note the absence of a
+`plan` key — a static site has no instance type, and Render rejects the Blueprint if you give it
+one.
 
 ## Screenshots
 
